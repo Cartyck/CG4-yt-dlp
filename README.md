@@ -5,7 +5,7 @@ Extensión para navegadores Chromium y servidor local para Windows que descarga 
 ![Panel de descarga](images/2.png)
 
 ![Cola de descargas](images/3.png)
-![Opciones](images/4.png)
+![Opciones](images/5.png)
 
 ## Funciones
 - Botón junto al canal en YouTube y ventana propia de la extensión.
