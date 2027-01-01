@@ -42,5 +42,5 @@ A Chromium extension plus a local Windows server to download video, audio and su
 2. Close your browser and run `INSTALAR.bat` (no administrator rights).
 3. Open your extensions page, enable developer mode, click **Load unpacked** and paste the copied path.
 
-Open `GUIA.html` for a step-by-step guide. Only download content you own or have permission to download.
+Open `GUIA.html` for a step-by-step guide. Only download content you own or have permission to download
 
