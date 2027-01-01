@@ -1,0 +1,1 @@
+Extrae TODO el zip y haz doble clic en INSTALAR.bat. La guia esta en GUIA.html.

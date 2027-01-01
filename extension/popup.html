@@ -1,0 +1,44 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><link rel="stylesheet" href="ui.css">
+<style>
+body{width:380px;margin:0;padding:14px;background:var(--bg)}
+main,#online,#offline{display:flex;flex-direction:column;gap:12px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:16px;margin:0}h2{font-size:13px;margin:0}
+#status{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+#status::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+#status.on{color:#5fd695}#status.off{color:#ff8089}
+#offline{text-align:center;padding:18px 14px;border:1px solid var(--line);border-radius:12px;background:#1b212c}
+#offline p{margin:0;color:var(--muted)}#offTitle{font-size:18px;display:block}
+.head{display:flex;justify-content:space-between;align-items:center}
+#queue{display:flex;flex-direction:column;gap:6px;max-height:190px;overflow:auto}
+.job{background:var(--card);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere}
+.job .head{align-items:flex-start;gap:8px;margin-top:4px}.job.error .state{color:#ff9aa1}.job.ok .state{color:#5fd695}
+.job progress{width:100%;height:6px;accent-color:var(--blue-hi)}
+.stack{display:flex;flex-direction:column;gap:8px}
+a{color:#a9c3ff}
+</style>
+<body class="ytdl-popup"><main>
+<header><h1 data-en="Downloader">Descargador</h1><span id="status" role="status" data-en="Connecting…">Conectando…</span></header>
+<div id="offline" hidden>
+  <strong id="offTitle" data-en="The server is off">El servidor está apagado</strong>
+  <p id="offText" data-en="Turn it on to download.">Enciéndelo para poder descargar.</p>
+  <button id="start" class="primary" data-en="Start server">Encender servidor</button>
+</div>
+<div id="online" hidden>
+  <div id="panel"></div>
+  <div class="head"><h2 data-en="Downloads">Descargas</h2><button id="clear" class="small" data-en="Clear finished">Limpiar terminadas</button></div>
+  <div id="queue"></div>
+  <button id="open" data-en="📂 Open download folder">📂 Abrir carpeta de descargas</button>
+  <details><summary data-en="⚙ Options">⚙ Opciones</summary><div class="stack">
+    <label data-en="Simultaneous downloads (1 to 5)">Descargas a la vez (1 a 5)<input id="parallel" type="number" min="1" max="5"></label>
+    <label data-en="Download folder">Carpeta de descarga<input id="downloads"></label>
+    <label class="chk" data-en=" Analyze when opening a video"><input id="auto" type="checkbox"> Analizar al abrir un vídeo</label>
+    <label data-en="Language">Idioma<select id="lang"><option value="auto">Auto</option><option value="es">Español</option><option value="en">English</option></select></label>
+    <button id="save" data-en="Save options">Guardar opciones</button>
+    <button id="stop" class="danger" data-en="⏻ Stop server">⏻ Apagar servidor</button>
+  </div></details>
+  <div class="ytdl-muted"><span id="ver"></span> · <a href="https://github.com/yt-dlp/yt-dlp/releases/latest" target="_blank" data-en="yt-dlp website">Web de yt-dlp</a></div>
+  <button id="install" hidden></button>
+</div>
+<div id="msg" class="ytdl-msg" role="status"></div>
+</main><script src="i18n.js"></script><script src="ui.js"></script><script src="popup.js"></script>

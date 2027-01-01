@@ -1,0 +1,27 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guía de instalación / Install guide</title>
+<style>
+body{margin:0;background:#0f1720;color:#e8eef4;font:17px/1.5 "Segoe UI",sans-serif;display:flex;justify-content:center}main{width:min(680px,94vw);padding:16px 0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}button{background:#223140;color:inherit;border:1px solid #3b4d61;border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer}button.on{background:#2563eb}button:disabled{opacity:.4}
+#shot{background:#17212b;border-radius:14px;padding:18px;min-height:150px}.w{background:#223140;border-radius:8px;padding:10px 14px;margin:8px 0;word-break:break-all}
+.hit{background:#2563eb;animation:p 1.2s infinite alternate}@keyframes p{to{box-shadow:0 0 0 6px #2563eb55}}@media(prefers-reduced-motion:reduce){.hit{animation:none}}
+.see{border-left:4px solid #22c55e;padding:4px 12px}
+</style>
+<main><nav id="top"></nav><h2 id="t"></h2><p id="d"></p><div id="shot"></div><p class="see" id="see"></p><nav id="n"></nav></main>
+<script>
+const BROWSERS={Chrome:"chrome://extensions",Edge:"edge://extensions",Opera:"opera://extensions",Brave:"brave://extensions",Vivaldi:"vivaldi://extensions",Chromium:"chrome://extensions"};
+let lang=navigator.language.startsWith("es")?"es":"en",br="Chrome",i=0;
+const T=(a,b)=>lang==="es"?a:b, w=(x,hit)=>`<div class="w${hit?" hit":""}">${x}</div>`;
+const steps=()=>[
+[T("Extrae el zip","Extract the zip"),T("Clic derecho sobre el archivo zip y elige «Extraer todo».","Right-click the zip file and choose “Extract All”."),w("📦 descargador-completo.zip")+w(T("Extraer todo…","Extract All…"),1),T("Debes ver una carpeta con INSTALAR.bat dentro.","You should see a folder containing INSTALAR.bat.")],
+[T("Cierra el navegador","Close your browser"),T("Cierra todas las ventanas. Opera y Edge pueden seguir junto al reloj: ciérralos también.","Close every window. Opera and Edge may stay next to the clock: close them too."),w("✖ "+br,1),T("No queda ninguna ventana abierta.","No window is left open.")],
+[T("Doble clic en INSTALAR.bat","Double-click INSTALAR.bat"),T("Sin «Ejecutar como administrador». Si Windows avisa, continúa solo si sabes quién te envió el archivo.","No “Run as administrator”. If Windows warns you, continue only if you know who sent the file."),w("🖱 INSTALAR.bat",1)+w("runtime · servidor · extension"),T("Al final aparece «Instalado» en verde.","At the end a green “Instalado” (installed) appears.")],
+[T("Abre la página de extensiones","Open the extensions page"),T("Abre ","Open ")+br+T(" y escribe esto en la barra de direcciones:"," and type this in the address bar:"),w(BROWSERS[br],1),T("Se abre la lista de extensiones.","The extensions list opens.")],
+[T("Activa el modo de desarrollador","Turn on developer mode"),T("Es un interruptor de esa página (arriba a la derecha o a la izquierda).","It is a switch on that page (top right or left)."),w(T("Modo de desarrollador 🔘","Developer mode 🔘"),1),T("Aparecen botones nuevos.","New buttons appear.")],
+[T("Carga la extensión","Load the extension"),T("Pulsa «Cargar descomprimida» (o «desempaquetada»). En la ventana, haz clic en la barra de ruta, pega con Ctrl+V, pulsa Intro y «Seleccionar carpeta».","Click “Load unpacked”. In the window, click the path bar, paste with Ctrl+V, press Enter and “Select folder”."),w(T("Cargar descomprimida","Load unpacked"),1)+w("%LOCALAPPDATA%\\DescargadorYtdl\\extension"),T("Aparece «Descargador local yt-dlp», versión 3.0.","“Local yt-dlp Downloader”, version 3.0, appears.")],
+[T("¡Listo!","Done!"),T("Abre un vídeo de YouTube (o pulsa F5) y usa el botón junto al canal.","Open a YouTube video (or press F5) and use the button next to the channel."),w(T("⬇ Descargar","⬇ Download"),1),T("El icono de la extensión indica «Servidor encendido». Se apaga solo al cerrar el navegador.","The extension icon shows “Server on”. It stops by itself when you close the browser.")]];
+function row(id,items){document.getElementById(id).replaceChildren(...items.map(([x,f,on,off])=>Object.assign(document.createElement("button"),{textContent:x,onclick:()=>{f();draw()},className:on?"on":"",disabled:!!off})))}
+function draw(){const s=steps(),[a,b,c,e]=s[i];document.documentElement.lang=lang;t.textContent=`${i+1}/${s.length} · ${a}`;d.textContent=b;shot.innerHTML=c;see.textContent="✔ "+e;
+row("top",[["Español",()=>lang="es",lang==="es"],["English",()=>lang="en",lang==="en"],...Object.keys(BROWSERS).map(k=>[k,()=>br=k,br===k])]);
+row("n",[[T("◀ Anterior","◀ Back"),()=>i--,0,i===0],[T("Siguiente ▶","Next ▶"),()=>i++,1,i===s.length-1]])}
+draw();
+</script></html>

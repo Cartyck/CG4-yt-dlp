@@ -1,0 +1,37 @@
+{
+ "manifest_version": 3,
+ "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxS3pYw84OYCcOaxV1RpBi16RFp+mKZP8bmlMxcPY7TElGylCGYKPzS9FLmYkwAgMU4WYNROZlMaSvfx3/XvvJGHnnThy1Wn4SQEjaNFBHTlyeCArl+ZI77sUUtHvxiY24AoKVgfKgdw9551GzDoEq33Tw1aDn7NAF91dFztOXyV0ZUzR9NJ3NMZN6fv5Ve0UAQ7j4Ah1ff/J662TYkT/WAmJ7Ln2Qx64uLVqzsxKTLYPk2sKZjYrSQwDp/ikOBRjm/5kzvC2y6PfWVytXFKwcrTXQbX5w5rRuE03KmEO/kNeFxVd4zsEpOeHLE9FdOV5eyDOgQEm20BE4Qqw3FbswQIDAQAB",
+ "name": "__MSG_name__",
+ "version": "3.0",
+ "action": {
+  "default_popup": "popup.html"
+ },
+ "background": {
+  "service_worker": "background.js"
+ },
+ "permissions": [
+  "activeTab",
+  "storage",
+  "nativeMessaging"
+ ],
+ "host_permissions": [
+  "http://127.0.0.1:8765/*"
+ ],
+ "content_scripts": [
+  {
+   "matches": [
+    "https://www.youtube.com/*"
+   ],
+   "js": [
+    "i18n.js",
+    "ui.js",
+    "content.js"
+   ],
+   "css": [
+    "ui.css"
+   ]
+  }
+ ],
+ "description": "__MSG_desc__",
+ "default_locale": "en"
+}
